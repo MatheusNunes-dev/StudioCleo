@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-creme: #f8f5ef;
+  --color-areia: #e5d5c5;
+  --color-dourado: #b68d65;
+  --color-marrom: #725747;
+  --color-marrom-escuro: #5c4538;
+  --color-tinta: #292521;
+  --color-branco: #ffffff;
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-creme);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-areia);
+    color: var(--color-tinta);
+  }
+}
+
+@layer components {
+  /* Bloco que ocupa metade da tela, com a borda esquerda alinhada ao container. */
+  .gutter-bleed {
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+
+    @media (width >= 64rem) {
+      padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - 82rem) / 2 + 3rem)) 4rem;
+    }
+  }
+
+  .container-site {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .section-y {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  /* Mesmo tratamento de cor em todas as fotos: menos saturação, leve tom quente. */
+  .photo {
+    object-fit: cover;
+    filter: saturate(0.62) sepia(0.14) contrast(0.97);
+  }
+
+  /* Foto principal: mantém mais cor para valorizar as mechas. */
+  .photo-hero {
+    object-fit: cover;
+    filter: saturate(0.82) sepia(0.06);
+  }
+
+  /* Moldura clara em volta da foto (passe-partout). */
+  .mat {
+    background: var(--color-branco);
+    padding: clamp(0.625rem, 1.4vw, 1.25rem);
+  }
+
+  .caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .title-display {
+    font-size: clamp(3rem, 6.6vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .title-section {
+    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
