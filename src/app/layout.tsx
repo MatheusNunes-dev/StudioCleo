@@ -18,15 +18,18 @@ const dmSans = DM_Sans({
 
 const title = "Studio Cleo | Salão de beleza no Juvevê, Curitiba";
 
+const siteUrl = new URL(`${getSiteUrl()}/`);
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  // Só a origem: o Next já acrescenta o basePath às imagens.
+  metadataBase: new URL(siteUrl.origin),
   title,
   description: siteConfig.description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: siteUrl.href },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "/",
+    url: siteUrl,
     siteName: siteConfig.name,
     title,
     description: siteConfig.description,

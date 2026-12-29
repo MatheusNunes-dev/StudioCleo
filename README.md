@@ -36,6 +36,12 @@ npm run build
 - [ ] Logotipo oficial (o wordmark atual é provisório)
 - [ ] Fotos reais do espaço e dos trabalhos
 
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/pages.yml` gera a versão estática e publica a cada push na `main`. Requer, uma única vez, em *Settings → Pages → Build and deployment → Source*: **GitHub Actions**. Com *Deploy from a branch*, o GitHub publica o README no lugar do site.
+
+O Pages não otimiza imagens: mantenha as fotos com até 1400 px de largura.
+
 ## Publicar na Vercel
 
 Importe o repositório e selecione esta pasta como *Root Directory*. Com domínio próprio, defina `NEXT_PUBLIC_SITE_URL` (ex.: `https://www.exemplo.com.br`); ela é usada em canonical, sitemap e dados estruturados.
